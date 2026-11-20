@@ -1,0 +1,7 @@
+node_modules/
+frontend/dist/
+functions/node_modules/
+.firebase/
+firebase-debug.log
+ui-debug.log
+*.log

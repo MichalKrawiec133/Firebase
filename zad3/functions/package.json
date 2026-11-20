@@ -1,0 +1,16 @@
+{
+  "name": "firebase-task-functions",
+  "description": "Backend Firebase Functions for the emulator assignment",
+  "scripts": {
+    "lint": "echo \"Brak osobnego lintowania w projekcie\"",
+    "serve": "firebase emulators:start --only functions,firestore,storage,hosting"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "main": "src/index.js",
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  }
+}
