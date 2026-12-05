@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/users.json
+.firebase/
+*.log

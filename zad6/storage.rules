@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Prywatny katalog zalogowanego użytkownika: /pictures/{userId}/...
+    match /pictures/{userId}/{fileName=**} {
+
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      // pobieranie pliku i listowanie zawartości własnego katalogu
+      allow read: if isOwner();
+
+      // umieszczanie zdjęć: tylko obrazy, maksymalnie 10 MB
+      allow create, update: if isOwner()
+                            && request.resource.contentType.matches('image/.*')
+                            && request.resource.size < 10 * 1024 * 1024;
+
+      // usuwanie własnych zdjęć
+      allow delete: if isOwner();
+    }
+
+    // Brak reguł dla pozostałych ścieżek oznacza brak dostępu,
+    // w tym do katalogów innych użytkowników.
+  }
+}
